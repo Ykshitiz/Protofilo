@@ -1,0 +1,195 @@
+.card {
+  --lc-easy: var(--fg);
+  --lc-medium: var(--fg-secondary);
+  --lc-medium-label: var(--fg-secondary);
+  --lc-hard: var(--fg-muted);
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+
+
+.card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  content: "";
+}
+.card::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mouse-x) var(--mouse-y), color-mix(in oklab, var(--accent) 55%, transparent), transparent 75%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+}
+.ringWrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+.ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.segment { transition: filter 180ms ease-out; }
+.segment[data-active="true"] { filter: drop-shadow(0 0 5px currentColor); }
+.segment[data-difficulty="easy"] { color: var(--lc-easy); }
+.segment[data-difficulty="medium"] { color: var(--lc-medium); }
+.segment[data-difficulty="hard"] { color: var(--lc-hard); }
+.rows {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.difficultyRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 6px;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+.difficultyRow[data-difficulty="easy"] { --difficulty-color: var(--lc-easy); }
+.difficultyRow[data-difficulty="medium"] {
+  --difficulty-color: var(--lc-medium);
+  --difficulty-label-color: var(--lc-medium-label);
+}
+.difficultyRow[data-difficulty="hard"] { --difficulty-color: var(--lc-hard); }
+.difficultyRow:hover,
+.difficultyRow:focus-visible {
+  background: color-mix(in oklab, var(--difficulty-color) 5%, var(--card));
+  border-color: color-mix(in oklab, var(--difficulty-color) 20%, var(--line));
+}
+.difficultyLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--difficulty-label-color, var(--difficulty-color));
+  font-weight: 500;
+}
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--difficulty-color); }
+.barTrack {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+.barFill { height: 100%; border-radius: inherit; background: var(--difficulty-color); }
+.profileLink {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-right: -0.5rem;
+  border-radius: 0.5rem;
+  color: var(--fg-secondary);
+  transition: color 180ms ease-out, background-color 180ms ease-out;
+}
+.profileLink:hover { background: var(--card-elevated); color: var(--fg); }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 37px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.offline {
+  position: absolute;
+  top: 2.2rem;
+  right: 4.5rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lc-medium);
+}
+.shimmer {
+  background: linear-gradient(100deg, var(--line) 25%, var(--card-elevated) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  border-radius: 0.25rem;
+  animation: shimmer 1.8s linear infinite;
+}
+.skeletonRing {
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 64%, #000 65%, #000 72%, transparent 73%);
+}
+.skeletonNumber { width: 76px; height: 40px; }
+.skeletonCaption { width: 90px; height: 12px; margin-top: 0.5rem; }
+.skeletonLabel { width: 56px; height: 20px; }
+.skeletonCount { width: 100px; height: 16px; }
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (min-width: 768px) {
+  .card { padding: 1.75rem; }
+}
+@container (min-width: 360px) {
+  .body { grid-template-columns: 124px minmax(0, 1fr); gap: 16px; }
+}
+@container (max-width: 359px) {
+  .body { grid-template-columns: 100px minmax(0, 1fr); gap: 6px; }
+  .ringWrap { width: 100px; height: 100px; }
+  .difficultyRow > div:first-child { flex-wrap: wrap; gap: 2px; }
+  .difficultyRow { padding-inline: 2px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  :global([data-theme="dark"]) .card:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card::after { display: none; }
+  .segment,
+  .difficultyRow,
+  .profileLink { transition: none; }
+  .shimmer { animation: none; }
+}
+
+.ringCenter > p:first-child { font-size: 26px; }
+.ringCenter > p:last-child { font-size: 9px; margin-top: 3px; }
+.difficultyLabel { font-size: 11px; gap: 5px; color: var(--fg-secondary); }
+.difficultyRow > div:first-child { gap: 4px; }
+.difficultyRow > div:first-child > span:last-child { font-size: 10px; }
+.skeletonNumber { width: 48px; height: 26px; }
+.skeletonCaption { width: 65px; height: 9px; }
+.skeletonCount { width: 64px; }

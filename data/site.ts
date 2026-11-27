@@ -1,0 +1,8 @@
+export const site = {name:"Kshitij Yadav",handle:"KshitijY15",wordmark:"Kshitij.",tagline:"Building useful things. Understanding how they work.",title:"Kshitij Yadav — Software Developer",description:"Backend-focused developer and Computer Science undergraduate building reliable systems and useful products.",positioning:"Backend-focused developer exploring systems engineering, databases, and AI through practical projects.",availability:"Open to Software Engineering opportunities",locale:"en_IN",url:"https://example.com"} as const;
+export const socials={github:"https://github.com/Ykshitiz",x:"#",linkedin:"https://www.linkedin.com/in/kshitij-y-842a41289/",email:"yadavkshitij1500@gmail.com",leetcode:"https://leetcode.com/u/KshitijY15/"} as const;
+export const contact={email:socials.email,mailto:`mailto:${socials.email}`,heading:"Let's build something.",subheading:"Have an interesting project, opportunity, or want to talk engineering?"} as const;
+export const resume={href:"https://drive.google.com/file/d/1BuXjmqhBbyn0R91P7ZcAx7wIaSNcpCL6/view?usp=sharing",available:true} as const;
+type NavItem={label:string;href:string};
+export const navItems:NavItem[]=[{label:"Home",href:"/"},{label:"Projects",href:"/projects"},{label:"Stack",href:"/stack"},{label:"About",href:"/about"}];
+export const github={username:"Ykshitiz",profileUrl:"https://github.com/Ykshitiz",repositoriesUrl:"https://github.com/Ykshitiz?tab=repositories",api:{user:"https://api.github.com/users/Ykshitiz",repos:"https://api.github.com/users/Ykshitiz/repos?per_page=100&sort=updated",events:"https://api.github.com/users/Ykshitiz/events/public?per_page=100",contributions:"https://github.com/users/Ykshitiz/contributions.json"}} as const;
+

@@ -1,0 +1,6 @@
+import { Reveal } from "@/components/reveal";
+const roles = [
+  { period: "JAN 2026 — PRESENT", role: "Full Stack Intern", org: "Celeris Ventures LLP", detail: "Building and maintaining Node.js and Express APIs, validating API contracts, and contributing production TypeScript across a MERN codebase." },
+  { period: "DEC 2025 — JAN 2026", role: "Freelance Full Stack Developer", org: "Independent · Remote", detail: "Built a travel booking platform with React and Supabase; improved image delivery with Cloudflare Images and created an idempotent itinerary admin dashboard." },
+];
+export function ExperienceSection(){return <section id="experience" className="section-frame"><div className="shell"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">Work experience</p><h2 className="mt-2 text-xl font-semibold">Where I’ve been building</h2><div className="mt-5 grid gap-3 md:grid-cols-2">{roles.map(item=><Reveal key={item.org}><article className="card rounded-xl p-5"><p className="font-mono text-[10px] tracking-wide text-accent">{item.period}</p><h3 className="mt-2 text-base font-semibold">{item.role}</h3><p className="mt-1 text-sm text-fg-secondary">{item.org}</p><p className="mt-3 text-sm leading-6 text-fg-secondary">{item.detail}</p></article></Reveal>)}</div></div></section>}
